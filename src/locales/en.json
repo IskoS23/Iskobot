@@ -1,0 +1,163 @@
+{
+  "common": {
+    "error_generic": "❌ An error occurred while running this command.",
+    "group_only": "⚠️ This command only works inside a group.",
+    "owner_only": "⛔ This command is restricted to the bot owner.",
+    "admin_only": "⛔ This command is restricted to group admins.",
+    "no_target": "⚠️ Reply to the person's message, or mention them."
+  },
+  "tools": {
+    "ping": { "pinging": "🏓 Ping...", "pong": "🏓 Pong! Latency: {{latency}}ms" },
+    "menu": { "title": "📖 *{{botName}} — Menu*\nPrefix: {{prefix}}" },
+    "search": {
+      "usage": "Usage: !search <your query>",
+      "no_results": "No results found.",
+      "results_title": "🔎 *Results for \"{{query}}\"*",
+      "unavailable": "Search service temporarily unavailable."
+    }
+  },
+  "ai": {
+    "ask": {
+      "usage": "Usage: !ask <your question>",
+      "thinking": "🤔 Thinking...",
+      "no_provider": "No AI provider configured. Add an API key in .env (GROQ_API_KEY, OPENAI_API_KEY or GEMINI_API_KEY)."
+    }
+  },
+  "downloader": {
+    "download": {
+      "usage": "Usage: !download <YouTube/TikTok/Instagram/Facebook link>",
+      "downloading": "⏬ Downloading...",
+      "caption": "✅ Here's your video",
+      "failed": "Download failed: invalid link, private content, or file too large."
+    },
+    "playmp3": {
+      "usage": "Usage: !playmp3 <link>",
+      "extracting": "⏬ Extracting audio..."
+    }
+  },
+  "media": {
+    "sticker": {
+      "usage": "⚠️ Send an image with the command, or reply to an image with !sticker.",
+      "error": "❌ Couldn't create a sticker from this media."
+    },
+    "toimage": {
+      "usage": "⚠️ Reply to a sticker with !toimage.",
+      "error": "❌ Conversion failed for this sticker."
+    },
+    "tomp3": { "usage": "⚠️ Reply to a video or audio with !tomp3." },
+    "togif": { "usage": "⚠️ Reply to a video with !togif." },
+    "tovideo": { "usage": "⚠️ Reply to a sticker with !tovideo." },
+    "ocr": {
+      "usage": "⚠️ Reply to an image with !ocr, or send it with the command as caption.",
+      "reading": "🔍 Reading text...",
+      "no_text": "No text detected in this image.",
+      "detected": "📝 *Detected text:*",
+      "error": "Couldn't extract text from this image."
+    }
+  },
+  "games": {
+    "rps": {
+      "usage": "Usage: !rps rock|paper|scissors",
+      "you": "You",
+      "bot": "Bot",
+      "tie": "🤝 It's a tie!",
+      "win": "🎉 You win!",
+      "lose": "💀 You lose!"
+    },
+    "guess": {
+      "started": "🔢 I picked a number between 1 and {{max}}. Guess it with !guess <number>!",
+      "no_game": "No game in progress. Start one with !guess start",
+      "invalid": "Enter a valid number: !guess <number>",
+      "won": "🎉 Found it! It was {{target}}, in {{attempts}} attempt(s).",
+      "higher": "📈 Higher!",
+      "lower": "📉 Lower!"
+    },
+    "8ball": {
+      "usage": "Usage: !8ball <your question>",
+      "answers": [
+        "Yes, definitely.",
+        "It is certain.",
+        "Without a doubt.",
+        "Probably.",
+        "Hard to say, ask again later.",
+        "I can't predict that right now.",
+        "Don't count on it.",
+        "My answer is no.",
+        "Outlook not so good.",
+        "Very doubtful."
+      ]
+    },
+    "dice": { "result": "🎲 Result: {{result}}" }
+  },
+  "economy": {
+    "profile": { "title": "👤 *Profile*\nLevel: {{level}}\nXP: {{xp}}\n💰 Balance: {{balance}}" },
+    "daily": {
+      "claimed": "💰 +{{amount}} coins! New balance: {{balance}}",
+      "wait": "⏳ You already claimed your reward. Come back in {{hours}}h."
+    },
+    "leaderboard": {
+      "empty": "No data yet.",
+      "title": "🏆 *Leaderboard ({{field}})*"
+    },
+    "badges": { "title": "🎖️ *Your badges*" },
+    "give": {
+      "usage": "Usage: reply to the person's message with !give <amount>",
+      "insufficient": "❌ Insufficient balance.",
+      "success": "✅ {{amount}} coins transferred."
+    },
+    "level_up": "🎉 Level up! You are now level {{level}}.\nBadge(s) unlocked: {{badges}}"
+  },
+  "admin": {
+    "kick": { "success": "✅ Member removed." },
+    "promote": { "success": "✅ Member promoted to admin." },
+    "demote": { "success": "✅ Admin rights removed." },
+    "mute": { "success": "🔇 Group locked: only admins can post." },
+    "unmute": { "success": "🔊 Group unlocked: everyone can post." },
+    "warn": {
+      "default_reason": "No reason given",
+      "warned": "⚠️ Warning {{count}}/{{max}}\nReason: {{reason}}",
+      "kicked": "🚫 {{count}}/{{max}} warnings reached — member removed automatically."
+    },
+    "resetwarn": { "success": "✅ Warnings reset." },
+    "tagall": { "default_message": "📢 Attention everyone!" }
+  },
+  "group": {
+    "setwelcome": {
+      "usage": "Usage: !setwelcome Welcome @user to {{group}}!",
+      "success": "✅ Welcome message updated."
+    },
+    "setgoodbye": {
+      "usage": "Usage: !setgoodbye @user left {{group}}.",
+      "success": "✅ Goodbye message updated."
+    },
+    "antilink": {
+      "usage": "Current anti-link status: {{status}}\nUsage: !antilink on|off",
+      "enabled": "🔗 Anti-link enabled for this group.",
+      "disabled": "🔗 Anti-link disabled for this group."
+    },
+    "groupinfo": { "title": "ℹ️ *{{name}}*\nMembers: {{members}}\nAdmins: {{admins}}\nCreated: {{createdAt}}" }
+  },
+  "owner": {
+    "maintenance": {
+      "usage": "Current maintenance mode: {{status}}\nUsage: !maintenance on|off",
+      "updated": "🔧 Maintenance mode: {{status}}"
+    },
+    "broadcast": {
+      "usage": "Usage: !broadcast <message>",
+      "prefix": "📢 *Announcement*",
+      "success": "✅ Message broadcast to {{sent}}/{{total}} groups."
+    },
+    "restart": { "restarting": "🔄 Restarting..." }
+  },
+  "badges": {
+    "niveau_5": "🥉 Level 5",
+    "niveau_10": "🥈 Level 10",
+    "niveau_25": "🥇 Level 25",
+    "niveau_50": "💎 Level 50"
+  },
+  "events": {
+    "welcome": { "default": "👋 Welcome @user to {group}!" },
+    "goodbye": { "default": "👋 @user left {group}. Goodbye!" },
+    "antilink_deleted": "🔗 Link removed: links are not allowed in this group."
+  }
+}

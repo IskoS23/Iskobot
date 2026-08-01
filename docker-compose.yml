@@ -1,0 +1,21 @@
+# docker-compose.yml
+# Usage : docker compose up -d --build
+# Voir README.md > Installation > VPS (Docker) pour le détail.
+
+services:
+  isko-bot:
+    build: .
+    container_name: isko-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Session WhatsApp — perdre ce dossier oblige à rescanner un QR code.
+      - ./sessions:/app/sessions
+      # Base de données SQLite (XP, économie, config des groupes).
+      - ./database:/app/database
+      # Fichiers temporaires de conversion média — peut rester local au conteneur,
+      # mais monté ici pour faciliter le debug en cas d'échec de conversion.
+      - ./temp:/app/temp
+      - ./logs:/app/logs
+    # Le bot n'écoute aucun port ; pas de section "ports" nécessaire.

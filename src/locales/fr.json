@@ -1,0 +1,163 @@
+{
+  "common": {
+    "error_generic": "❌ Une erreur est survenue pendant l'exécution de cette commande.",
+    "group_only": "⚠️ Cette commande ne fonctionne que dans un groupe.",
+    "owner_only": "⛔ Commande réservée au propriétaire du bot.",
+    "admin_only": "⛔ Commande réservée aux administrateurs du groupe.",
+    "no_target": "⚠️ Réponds au message de la personne, ou mentionne-la."
+  },
+  "tools": {
+    "ping": { "pinging": "🏓 Ping...", "pong": "🏓 Pong ! Latence : {{latency}}ms" },
+    "menu": { "title": "📖 *{{botName}} — Menu*\nPréfixe : {{prefix}}" },
+    "search": {
+      "usage": "Usage : !search <ta recherche>",
+      "no_results": "Aucun résultat trouvé.",
+      "results_title": "🔎 *Résultats pour \"{{query}}\"*",
+      "unavailable": "Service de recherche momentanément indisponible."
+    }
+  },
+  "ai": {
+    "ask": {
+      "usage": "Usage : !ask <ta question>",
+      "thinking": "🤔 Réflexion en cours...",
+      "no_provider": "Aucun provider IA configuré. Ajoute une clé API dans .env (GROQ_API_KEY, OPENAI_API_KEY ou GEMINI_API_KEY)."
+    }
+  },
+  "downloader": {
+    "download": {
+      "usage": "Usage : !download <lien YouTube/TikTok/Instagram/Facebook>",
+      "downloading": "⏬ Téléchargement en cours...",
+      "caption": "✅ Voici ta vidéo",
+      "failed": "Téléchargement échoué : lien invalide, contenu privé, ou trop volumineux."
+    },
+    "playmp3": {
+      "usage": "Usage : !playmp3 <lien>",
+      "extracting": "⏬ Extraction audio en cours..."
+    }
+  },
+  "media": {
+    "sticker": {
+      "usage": "⚠️ Envoie une image avec la commande, ou réponds à une image avec !sticker.",
+      "error": "❌ Impossible de créer le sticker à partir de ce média."
+    },
+    "toimage": {
+      "usage": "⚠️ Réponds à un sticker avec !toimage.",
+      "error": "❌ Conversion impossible pour ce sticker."
+    },
+    "tomp3": { "usage": "⚠️ Réponds à une vidéo ou un audio avec !tomp3." },
+    "togif": { "usage": "⚠️ Réponds à une vidéo avec !togif." },
+    "tovideo": { "usage": "⚠️ Réponds à un sticker avec !tovideo." },
+    "ocr": {
+      "usage": "⚠️ Réponds à une image avec !ocr, ou envoie-la avec la commande en légende.",
+      "reading": "🔍 Lecture du texte en cours...",
+      "no_text": "Aucun texte détecté sur cette image.",
+      "detected": "📝 *Texte détecté :*",
+      "error": "Impossible d'extraire le texte de cette image."
+    }
+  },
+  "games": {
+    "rps": {
+      "usage": "Usage : !rps pierre|feuille|ciseaux",
+      "you": "Toi",
+      "bot": "Bot",
+      "tie": "🤝 Égalité !",
+      "win": "🎉 Tu gagnes !",
+      "lose": "💀 Tu perds !"
+    },
+    "guess": {
+      "started": "🔢 J'ai choisi un nombre entre 1 et {{max}}. Devine avec !guess <nombre> !",
+      "no_game": "Aucune partie en cours. Lance-en une avec !guess start",
+      "invalid": "Entre un nombre valide : !guess <nombre>",
+      "won": "🎉 Trouvé ! C'était {{target}}, en {{attempts}} tentative(s).",
+      "higher": "📈 Plus grand !",
+      "lower": "📉 Plus petit !"
+    },
+    "8ball": {
+      "usage": "Usage : !8ball <ta question>",
+      "answers": [
+        "Oui, certainement.",
+        "C'est certain.",
+        "Sans aucun doute.",
+        "Probablement.",
+        "Difficile à dire, redemande plus tard.",
+        "Je ne peux pas prédire ça maintenant.",
+        "N'y compte pas.",
+        "Ma réponse est non.",
+        "Les perspectives ne sont pas bonnes.",
+        "Très douteux."
+      ]
+    },
+    "dice": { "result": "🎲 Résultat : {{result}}" }
+  },
+  "economy": {
+    "profile": { "title": "👤 *Profil*\nNiveau : {{level}}\nXP : {{xp}}\n💰 Solde : {{balance}}" },
+    "daily": {
+      "claimed": "💰 +{{amount}} pièces ! Nouveau solde : {{balance}}",
+      "wait": "⏳ Tu as déjà réclamé ta récompense. Reviens dans {{hours}}h."
+    },
+    "leaderboard": {
+      "empty": "Aucune donnée pour le moment.",
+      "title": "🏆 *Classement ({{field}})*"
+    },
+    "badges": { "title": "🎖️ *Tes badges*" },
+    "give": {
+      "usage": "Usage : réponds au message de la personne avec !give <montant>",
+      "insufficient": "❌ Solde insuffisant.",
+      "success": "✅ {{amount}} pièces transférées."
+    },
+    "level_up": "🎉 Niveau supérieur ! Tu es maintenant niveau {{level}}.\nBadge(s) débloqué(s) : {{badges}}"
+  },
+  "admin": {
+    "kick": { "success": "✅ Membre exclu." },
+    "promote": { "success": "✅ Membre promu administrateur." },
+    "demote": { "success": "✅ Droits administrateur retirés." },
+    "mute": { "success": "🔇 Groupe verrouillé : seuls les admins peuvent écrire." },
+    "unmute": { "success": "🔊 Groupe déverrouillé : tous les membres peuvent écrire." },
+    "warn": {
+      "default_reason": "Aucune raison précisée",
+      "warned": "⚠️ Avertissement {{count}}/{{max}}\nRaison : {{reason}}",
+      "kicked": "🚫 {{count}}/{{max}} avertissements atteints — membre exclu automatiquement."
+    },
+    "resetwarn": { "success": "✅ Avertissements réinitialisés." },
+    "tagall": { "default_message": "📢 Attention à tous !" }
+  },
+  "group": {
+    "setwelcome": {
+      "usage": "Usage : !setwelcome Bienvenue @user dans {{group}} !",
+      "success": "✅ Message de bienvenue mis à jour."
+    },
+    "setgoodbye": {
+      "usage": "Usage : !setgoodbye @user a quitté {{group}}.",
+      "success": "✅ Message d'au revoir mis à jour."
+    },
+    "antilink": {
+      "usage": "Anti-lien actuel : {{status}}\nUsage : !antilink on|off",
+      "enabled": "🔗 Anti-lien activé pour ce groupe.",
+      "disabled": "🔗 Anti-lien désactivé pour ce groupe."
+    },
+    "groupinfo": { "title": "ℹ️ *{{name}}*\nMembres : {{members}}\nAdministrateurs : {{admins}}\nCréé le : {{createdAt}}" }
+  },
+  "owner": {
+    "maintenance": {
+      "usage": "Mode maintenance actuel : {{status}}\nUsage : !maintenance on|off",
+      "updated": "🔧 Mode maintenance : {{status}}"
+    },
+    "broadcast": {
+      "usage": "Usage : !broadcast <message>",
+      "prefix": "📢 *Annonce*",
+      "success": "✅ Message diffusé à {{sent}}/{{total}} groupes."
+    },
+    "restart": { "restarting": "🔄 Redémarrage en cours..." }
+  },
+  "badges": {
+    "niveau_5": "🥉 Niveau 5",
+    "niveau_10": "🥈 Niveau 10",
+    "niveau_25": "🥇 Niveau 25",
+    "niveau_50": "💎 Niveau 50"
+  },
+  "events": {
+    "welcome": { "default": "👋 Bienvenue @user dans {group} !" },
+    "goodbye": { "default": "👋 @user a quitté {group}. Au revoir !" },
+    "antilink_deleted": "🔗 Lien supprimé : les liens ne sont pas autorisés dans ce groupe."
+  }
+}

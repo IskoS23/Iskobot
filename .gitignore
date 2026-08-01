@@ -1,0 +1,29 @@
+# Dépendances
+node_modules/
+
+# Environnement
+.env
+
+# Session WhatsApp (données sensibles — jamais commiter)
+sessions/
+
+# Base de données
+database/*.sqlite
+database/*.sqlite-*
+
+# Fichiers temporaires et logs
+temp/
+logs/
+media/*
+!media/.gitkeep
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+
+# Tests
+coverage/

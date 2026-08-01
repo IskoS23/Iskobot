@@ -1,0 +1,120 @@
+# Isko♪bot V1
+
+Bot WhatsApp moderne, modulaire et évolutif, basé sur [Baileys](https://github.com/WhiskeySockets/Baileys). Conçu pour être lisible, maintenable et publiable en open source.
+
+## ✨ Fonctionnalités
+
+- Gestion de groupes : bienvenue/au revoir configurables, anti-lien, anti-spam, anti-appel
+- Commandes admin / owner avec permissions strictes
+- IA conversationnelle multi-provider (Groq, OpenAI, Gemini — au choix selon les clés fournies)
+- Téléchargement YouTube / TikTok / Instagram / Facebook (via `yt-dlp`)
+- Création de stickers, conversion média
+- Système XP, niveaux, économie virtuelle, profils
+- Architecture à plugins pour étendre sans toucher au cœur du bot
+- Reconnexion automatique, protection anti-crash, logs structurés
+
+## 🚀 Installation
+
+### Termux (Android)
+
+```bash
+git clone https://github.com/IskoS23/Isko-bot.git
+cd isko-bot
+bash scripts/install-termux.sh
+node scripts/setup.js
+npm start
+```
+
+### Linux (Debian/Ubuntu et dérivés)
+
+```bash
+git clone https://github.com/IskoS23/Isko-bot.git
+cd isko-bot
+bash scripts/install-linux.sh
+node scripts/setup.js
+npm start
+```
+
+### Windows
+
+```powershell
+git clone https://github.com/IskoS23/Isko-bot.git
+cd isko-bot
+.\scripts\install-windows.ps1
+node scripts/setup.js
+npm start
+```
+
+### VPS
+
+Identique à Linux. Pour un fonctionnement permanent, utilise `pm2` :
+
+```bash
+npm install -g pm2
+pm2 start index.js --name isko-bot
+pm2 save
+pm2 startup
+```
+
+**Ou via Docker** (recommandé pour un déploiement reproductible) :
+
+```bash
+git clone https://github.com/IskoS23/Isko-bot.git
+cd isko-bot
+cp .env.example .env   # remplis-le (ou lance node scripts/setup.js hors conteneur avant le build)
+docker compose up -d --build
+docker compose logs -f   # pour scanner le QR code au premier démarrage
+```
+
+Le `Dockerfile` est en multi-étages (les outils de compilation ne finissent pas dans l'image finale) et inclut déjà `ffmpeg` + `yt-dlp`. Les dossiers `sessions/`, `database/`, `temp/` et `logs/` sont montés en volumes dans `docker-compose.yml` pour persister entre les redémarrages du conteneur — supprimer `sessions/` oblige à rescanner un QR code.
+
+### Prérequis communs
+
+- Node.js ≥ 20
+- `ffmpeg` (conversion audio/vidéo)
+- `yt-dlp` (téléchargements) — installé automatiquement par les scripts ci-dessus
+- Un numéro WhatsApp dédié au bot
+
+## 📜 Commandes principales
+
+| Commande | Catégorie | Description |
+|---|---|---|
+| `!menu` | tools | Liste toutes les commandes disponibles |
+| `!ping` | tools | Vérifie la latence du bot |
+| `!ask <question>` | ai | Pose une question à l'IA |
+| `!download <lien>` | downloader | Télécharge une vidéo YouTube/TikTok/Instagram/Facebook |
+| `!playmp3 <lien>` | downloader | Télécharge uniquement l'audio (MP3) |
+| `!sticker` | media | Convertit une image en sticker |
+| `!toimage` | media | Convertit un sticker en image |
+| `!tomp3` | media | Extrait l'audio d'une vidéo/audio |
+| `!togif` | media | Convertit une vidéo en GIF animé |
+| `!tovideo` | media | Convertit un sticker animé en vidéo MP4 |
+| `!ocr` | media | Extrait le texte d'une image |
+| `!search <requête>` | tools | Recherche sur le web (DuckDuckGo) |
+| `!profile` | economy | Affiche XP, niveau et solde |
+| `!daily` | economy | Réclame la récompense journalière |
+| `!leaderboard [balance]` | economy | Classement XP ou pièces |
+| `!badges` | economy | Liste les badges débloqués |
+| `!give <montant>` | economy | Transfère des pièces (en réponse à un message) |
+| `!rps <choix>` | games | Pierre-feuille-ciseaux contre le bot |
+| `!guess start` / `!guess <n>` | games | Devine le nombre |
+| `!8ball <question>` | games | Boule magique |
+| `!dice` | games | Lance un dé |
+| `!kick` | admin | Exclut un membre (répondre ou mentionner) |
+| `!promote` / `!demote` | admin | Gère les droits administrateur d'un membre |
+| `!mute` / `!unmute` | admin | Réserve le groupe aux admins / le réouvre |
+| `!warn [raison]` | admin | Avertit un membre (exclusion auto au 3ᵉ avertissement) |
+| `!resetwarn` | admin | Réinitialise les avertissements d'un membre |
+| `!tagall [message]` | admin | Mentionne tous les membres du groupe |
+| `!setwelcome <texte>` / `!setgoodbye <texte>` | group | Configure les messages de bienvenue/au revoir |
+| `!antilink on/off` | group | Active/désactive l'anti-lien pour ce groupe |
+| `!groupinfo` | group | Affiche les informations du groupe |
+| `!maintenance on/off` | owner | Active/désactive le mode maintenance |
+| `!broadcast <message>` | owner | Diffuse un message à tous les groupes |
+| `!restart` | owner | Redémarre le bot (nécessite pm2 ou équivalent) |
+
+La liste complète et à jour est toujours disponible via `!menu` dans le bot.
+
+## 📄 Licence
+
+MIT — voir [LICENSE](./LICENSE).
