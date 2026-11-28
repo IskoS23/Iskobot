@@ -26,7 +26,6 @@ Bot WhatsApp moderne, modulaire et évolutif, basé sur [Baileys](https://github
 git clone https://github.com/IskoS23/Isko-bot.git
 cd isko-bot
 bash scripts/install-termux.sh
-node scripts/setup.js
 npm start
 ```
 
@@ -36,7 +35,6 @@ npm start
 git clone https://github.com/IskoS23/Isko-bot.git
 cd isko-bot
 bash scripts/install-linux.sh
-node scripts/setup.js
 npm start
 ```
 
@@ -46,9 +44,10 @@ npm start
 git clone https://github.com/IskoS23/Isko-bot.git
 cd isko-bot
 .\scripts\install-windows.ps1
-node scripts/setup.js
 npm start
 ```
+
+> `.env` n'est plus obligatoire : `npm start` demande ton numéro. `node scripts/setup.js` reste disponible si tu veux enregistrer les autres réglages dans un fichier local (gitignoré).
 
 ### VPS
 
@@ -82,7 +81,19 @@ Le `Dockerfile` est en multi-étages (les outils de compilation ne finissent pas
 
 ## 🔗 Connexion de ton numéro
 
-Deux numéros sont à distinguer dans `.env` :
+### Saisie au lancement (`npm start`)
+
+`npm start` demande directement ton numéro WhatsApp avant de démarrer le bot. Le numéro saisi est conservé **uniquement en mémoire** dans le processus : il n'est ni écrit dans `.env`, ni ajouté aux logs, ni envoyé à un service externe. Il sert seulement aux droits owner et, en mode `pairing`, à la demande de code auprès de WhatsApp.
+
+- Mode QR (`AUTH_METHOD=qr`) : un seul numéro est demandé, le tien (owner).
+- Mode pairing : le numéro dédié au bot est aussi demandé.
+- Si une valeur existe déjà, elle est proposée masquée : appuie sur Entrée pour la garder.
+
+En environnement non interactif (Docker, pm2, CI), la saisie est automatiquement ignorée et les valeurs de `.env` sont utilisées. Tu peux aussi la désactiver explicitement avec `ISKO_NO_PROMPT=1 npm start` ou `npm run start:no-prompt`.
+
+> `node scripts/setup.js` reste utile pour générer les autres réglages, mais n'est plus obligatoire : les numéros peuvent être saisis à chaque lancement. La session Baileys dans `sessions/` contient le JID lié ; ce dossier reste local et est gitignoré.
+
+Deux numéros sont à distinguer :
 
 - `OWNER_NUMBER` : **ton** numéro personnel, celui depuis lequel tu envoies les commandes (`!menu`, `!kick`…).
 - `BOT_NUMBER` : le numéro **du bot**, utilisé uniquement pour le code d'appairage. Laisse-le vide en mode QR.
@@ -91,16 +102,16 @@ Deux numéros sont à distinguer dans `.env` :
 
 ### Méthode QR (par défaut, la plus simple)
 
-1. Configure `.env` (ou lance `node scripts/setup.js`) avec `AUTH_METHOD=qr` et ton `OWNER_NUMBER`.
-2. Lance `npm start`.
-3. Un QR code s'affiche dans le terminal.
-4. Sur ton téléphone : **WhatsApp → ⋮ → Appareils liés → Lier un appareil → Scanner le code**.
+1. Lance `npm start` et saisis ton numéro personnel quand il est demandé (`AUTH_METHOD=qr` par défaut).
+2. Un QR code s'affiche dans le terminal.
+3. Sur ton téléphone : **WhatsApp → ⋮ → Appareils liés → Lier un appareil → Scanner le code**.
 
 ### Méthode code d'appairage (pratique sur Termux / sans scanner)
 
-1. Dans `.env` : `AUTH_METHOD=pairing` et `BOT_NUMBER=<numéro dédié au bot>` (sans `+`).
-2. Lance `npm start` : un code de 8 caractères s'affiche.
-3. Sur ton téléphone : **WhatsApp → ⋮ → Appareils liés → Lier avec un numéro → saisis le code**.
+1. Configure `AUTH_METHOD=pairing` dans `.env`, puis lance `npm start`.
+2. Saisis ton numéro personnel, puis le numéro dédié au bot quand ils sont demandés (ou laisse `.env` les fournir en mode non interactif).
+3. Un code de 8 caractères s'affiche.
+4. Sur ton téléphone : **WhatsApp → ⋮ → Appareils liés → Lier avec un numéro → saisis le code**.
 
 La session est enregistrée dans `sessions/` : aux prochains démarrages, plus besoin de scanner. Pour changer de numéro, supprime `sessions/` puis reconnecte-toi.
 
