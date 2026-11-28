@@ -78,7 +78,31 @@ Le `Dockerfile` est en multi-étages (les outils de compilation ne finissent pas
 - Node.js ≥ 20
 - `ffmpeg` (conversion audio/vidéo)
 - `yt-dlp` (téléchargements) — installé automatiquement par les scripts ci-dessus
-- Un numéro WhatsApp dédié au bot
+- Un numéro WhatsApp dédié au bot (idéalement une 2ᵉ puce/SIM)
+
+## 🔗 Connexion de ton numéro
+
+Deux numéros sont à distinguer dans `.env` :
+
+- `OWNER_NUMBER` : **ton** numéro personnel, celui depuis lequel tu envoies les commandes (`!menu`, `!kick`…).
+- `BOT_NUMBER` : le numéro **du bot**, utilisé uniquement pour le code d'appairage. Laisse-le vide en mode QR.
+
+> ⚠️ Utilise de préférence un numéro différent pour le bot et pour toi. Si tu liens le bot à ton propre numéro, tes messages apparaissent comme `fromMe` et le bot les ignore : tu ne pourras donc pas utiliser les commandes owner depuis ce numéro.
+
+### Méthode QR (par défaut, la plus simple)
+
+1. Configure `.env` (ou lance `node scripts/setup.js`) avec `AUTH_METHOD=qr` et ton `OWNER_NUMBER`.
+2. Lance `npm start`.
+3. Un QR code s'affiche dans le terminal.
+4. Sur ton téléphone : **WhatsApp → ⋮ → Appareils liés → Lier un appareil → Scanner le code**.
+
+### Méthode code d'appairage (pratique sur Termux / sans scanner)
+
+1. Dans `.env` : `AUTH_METHOD=pairing` et `BOT_NUMBER=<numéro dédié au bot>` (sans `+`).
+2. Lance `npm start` : un code de 8 caractères s'affiche.
+3. Sur ton téléphone : **WhatsApp → ⋮ → Appareils liés → Lier avec un numéro → saisis le code**.
+
+La session est enregistrée dans `sessions/` : aux prochains démarrages, plus besoin de scanner. Pour changer de numéro, supprime `sessions/` puis reconnecte-toi.
 
 ## 🗃️ Base de données
 
@@ -148,6 +172,7 @@ npm run dev       # redémarrage automatique sur modification
 - Correction du code d'appairage demandé trop tôt, création des dossiers de données, nettoyage des états mémoire anti-spam/cooldown
 - Recherche web DuckDuckGo durcie (entités HTML, redirections `uddg`, timeout)
 - Ajout de la configuration ESLint 9 et de nouveaux tests
+- Séparation du numéro du bot (`BOT_NUMBER`) et du propriétaire (`OWNER_NUMBER`) pour le pairing
 - Documentation, nom et version harmonisés
 
 ## 📄 Licence

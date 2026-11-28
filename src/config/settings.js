@@ -13,6 +13,7 @@ export const settings = {
   prefix: env.PREFIX,
   defaultLang: env.DEFAULT_LANG,
   ownerNumber: env.OWNER_NUMBER,
+  botNumber: env.BOT_NUMBER,
 
   authMethod: env.AUTH_METHOD,
 

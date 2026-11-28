@@ -76,6 +76,10 @@ export function bindConnectionEvents(sock, restart) {
 export async function requestPairingCode(sock) {
   if (sock.authState?.creds?.registered) return;
 
-  const code = await sock.requestPairingCode(settings.ownerNumber);
+  // Le pairing lie le numéro du BOT, pas celui du propriétaire.
+  // Pour garder la compatibilité avec les anciennes configs, on replie
+  // sur OWNER_NUMBER si BOT_NUMBER n'est pas renseigné.
+  const phoneNumber = settings.botNumber || settings.ownerNumber;
+  const code = await sock.requestPairingCode(phoneNumber);
   log.info(`Code d'appairage : ${code} — entre ce code dans WhatsApp > Appareils liés > Lier avec un numéro`);
 }

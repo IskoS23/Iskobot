@@ -11,9 +11,15 @@ import { cleanEnv, str, num, bool, makeValidator } from 'envalid';
 
 const phoneNumber = makeValidator((value) => {
   if (!/^\d{8,15}$/.test(value)) {
-    throw new Error('OWNER_NUMBER doit contenir uniquement des chiffres (format international, sans +)');
+    throw new Error('Le numéro doit contenir uniquement des chiffres (format international, sans +)');
   }
   return value;
+});
+
+// Numéro du bot : facultatif (utile uniquement pour le pairing).
+const optionalPhoneNumber = makeValidator((value) => {
+  if (value === '') return value;
+  return phoneNumber(value);
 });
 
 export const env = cleanEnv(process.env, {
@@ -23,6 +29,7 @@ export const env = cleanEnv(process.env, {
   DEFAULT_LANG: str({ choices: ['fr', 'en'], default: 'fr' }),
 
   OWNER_NUMBER: phoneNumber(),
+  BOT_NUMBER: optionalPhoneNumber({ default: '' }),
   AUTH_METHOD: str({ choices: ['qr', 'pairing'], default: 'qr' }),
 
   DATABASE_PATH: str({ default: './database/isko-bot.sqlite' }),

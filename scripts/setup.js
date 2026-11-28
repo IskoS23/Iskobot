@@ -23,13 +23,17 @@ async function main() {
 
   const botName = await ask('Nom du bot', 'Isko♪bot');
   const prefix = await ask('Préfixe des commandes', '!');
-  const ownerNumber = await ask('Ton numéro WhatsApp (format international sans +, ex: 22600000000)');
+  const ownerNumber = await ask('Ton numéro WhatsApp personnel / owner (sans +, ex: 22600000000)');
   const authMethod = await ask('Méthode de connexion (qr/pairing)', 'qr');
+  const botNumber = authMethod === 'pairing'
+    ? await ask('Numéro dédié au bot à lier (sans +, ex: 22600000001)')
+    : '';
 
   content = content
     .replace(/BOT_NAME=.*/, `BOT_NAME=${botName}`)
     .replace(/PREFIX=.*/, `PREFIX=${prefix}`)
     .replace(/OWNER_NUMBER=.*/, `OWNER_NUMBER=${ownerNumber}`)
+    .replace(/BOT_NUMBER=.*/, `BOT_NUMBER=${botNumber}`)
     .replace(/AUTH_METHOD=.*/, `AUTH_METHOD=${authMethod}`);
 
   if (envExists) {
