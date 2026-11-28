@@ -6,11 +6,11 @@
  */
 
 import { env } from './env.js';
+import { ensureDirectories } from './paths.js';
 
 export const settings = {
   botName: env.BOT_NAME,
   prefix: env.PREFIX,
-  timezone: env.TIMEZONE,
   defaultLang: env.DEFAULT_LANG,
   ownerNumber: env.OWNER_NUMBER,
 
@@ -37,3 +37,5 @@ export const settings = {
     assets: './assets',
   },
 };
+
+ensureDirectories(Object.values(settings.paths));

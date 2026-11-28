@@ -1,7 +1,7 @@
 {
-  "name": "isko-bot-v1",
-  "version": "2.0.0",
-  "description": "Isko♪bot V1 — Bot WhatsApp moderne, modulaire et évolutif basé sur Baileys",
+  "name": "isko-bot",
+  "version": "2.1.0",
+  "description": "Isko♪bot — Bot WhatsApp moderne, modulaire et évolutif basé sur Baileys",
   "type": "module",
   "main": "index.js",
   "engines": {

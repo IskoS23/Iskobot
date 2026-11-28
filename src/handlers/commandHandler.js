@@ -7,6 +7,7 @@
  */
 
 import { loadCommands } from '../lib/commandLoader.js';
+import { loadPlugins } from './pluginHandler.js';
 import { createScopedLogger } from '../config/logger.js';
 import { isOwner, isGroupAdmin } from '../lib/permissions.js';
 import { t } from '../lib/i18n.js';
@@ -17,7 +18,16 @@ const log = createScopedLogger('handlers:command');
 let commandRegistry = null;
 
 export async function initCommandRegistry() {
-  commandRegistry = await loadCommands();
+  const commands = await loadCommands();
+  const plugins = await loadPlugins();
+
+  // Les commandes natives gardent la priorité en cas de collision de nom :
+  // un plugin ne peut pas détourner !kick ou !menu.
+  for (const [name, plugin] of plugins) {
+    if (!commands.has(name)) commands.set(name, plugin);
+  }
+
+  commandRegistry = commands;
   return commandRegistry;
 }
 

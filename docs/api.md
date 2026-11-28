@@ -1,47 +1,18 @@
 # Documentation des services (API internes et externes)
 
-Cette page documente les **contrats des services** dans `src/services/` — utile si tu veux ajouter un nouveau provider, remplacer un service existant, ou juste comprendre où vont les appels réseau du bot.
+Cette page documente les **contrats des services** dans `src/services/` — utile si tu veux remplacer un service existant, ou juste comprendre où vont les appels réseau du bot.
 
 ## Vue d'ensemble des dépendances externes
 
 | Service | Fournisseur par défaut | Clé requise | Fichier |
 |---|---|---|---|
-| IA conversationnelle | Groq (ou OpenAI/Gemini) | `GROQ_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` | `services/ai/` |
 | Téléchargement vidéo | `yt-dlp` (binaire système) | Aucune | `services/downloader/ytdlp.js` |
 | Recherche web | DuckDuckGo (scraping HTML) | Aucune | `services/search/webSearch.js` |
 | Stickers / conversion image | `sharp` (local, pas de réseau) | Aucune | `services/media/sticker.js` |
 | Conversion audio/vidéo | `ffmpeg` (binaire système) | Aucune | `services/media/converter.js` |
 | OCR | `tesseract.js` (local, WASM) | Aucune | `services/media/ocr.js` |
 
-Seul le bloc IA appelle une vraie API externe payante/à clé. Tout le reste fonctionne sans clé, à condition d'avoir les binaires système installés (`yt-dlp`, `ffmpeg` — voir `scripts/install-*`).
-
----
-
-## `services/ai/` — IA conversationnelle multi-provider
-
-### Contrat
-
-```js
-import { askAi } from './services/ai/index.js';
-
-const answer = await askAi('Ta question', { provider: 'groq' }); // provider optionnel
-```
-
-`askAi(prompt, options)` retourne toujours une `Promise<string>`. Elle sélectionne automatiquement le premier provider actif (dans l'ordre `groq` → `openai` → `gemini`) selon les clés présentes dans `.env`, sauf si `options.provider` force un choix précis.
-
-### Ajouter un nouveau provider
-
-1. Crée `services/ai/monprovider.js` exportant une fonction `async function askMonProvider(prompt) -> string`.
-2. Ajoute la clé correspondante dans `config/env.js` (`MONPROVIDER_API_KEY: str({ default: '' })`) et dans `enabledAiProviders`.
-3. Enregistre-le dans la map `providers` de `services/ai/index.js`.
-
-### Providers actuels
-
-| Provider | Endpoint | Modèle par défaut |
-|---|---|---|
-| Groq | `api.groq.com/openai/v1/chat/completions` | `llama-3.3-70b-versatile` |
-| OpenAI | `api.openai.com/v1/chat/completions` | `gpt-4o-mini` |
-| Gemini | `generativelanguage.googleapis.com/v1beta/...` | `gemini-1.5-flash` |
+Aucune clé API n'est nécessaire : tout fonctionne avec les binaires système installés (`yt-dlp`, `ffmpeg` — voir `scripts/install-*`).
 
 ---
 

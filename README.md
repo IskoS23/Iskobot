@@ -1,17 +1,22 @@
-# Isko♪bot V1
+# Isko♪bot
 
 Bot WhatsApp moderne, modulaire et évolutif, basé sur [Baileys](https://github.com/WhiskeySockets/Baileys). Conçu pour être lisible, maintenable et publiable en open source.
+
+**Version 2.1.0**
 
 ## ✨ Fonctionnalités
 
 - Gestion de groupes : bienvenue/au revoir configurables, anti-lien, anti-spam, anti-appel
 - Commandes admin / owner avec permissions strictes
-- IA conversationnelle multi-provider (Groq, OpenAI, Gemini — au choix selon les clés fournies)
 - Téléchargement YouTube / TikTok / Instagram / Facebook (via `yt-dlp`)
-- Création de stickers, conversion média
-- Système XP, niveaux, économie virtuelle, profils
-- Architecture à plugins pour étendre sans toucher au cœur du bot
+- Création de stickers, conversion média et OCR (sans clé API)
+- Recherche web via DuckDuckGo (sans clé API)
+- Système XP, niveaux, économie virtuelle, profils et badges
+- Architecture à plugins : dépose un fichier dans `src/plugins/` pour ajouter une commande
 - Reconnexion automatique, protection anti-crash, logs structurés
+- Persistance SQLite avec migrations appliquées automatiquement au démarrage
+
+> L'IA générative (Groq / OpenAI / Gemini) a été retirée dans la v2.1.0 : le bot ne nécessite plus aucune clé API externe.
 
 ## 🚀 Installation
 
@@ -75,13 +80,18 @@ Le `Dockerfile` est en multi-étages (les outils de compilation ne finissent pas
 - `yt-dlp` (téléchargements) — installé automatiquement par les scripts ci-dessus
 - Un numéro WhatsApp dédié au bot
 
+## 🗃️ Base de données
+
+SQLite via Drizzle. Le schéma est déclaré dans `src/database/schema.js`. Les migrations générées dans `src/database/migrations/` sont **appliquées automatiquement au démarrage** (idempotent) — aucune table à créer manuellement. La commande `npm run migrate` reste disponible pour un déploiement ou une CI.
+
+Les dossiers `sessions/`, `database/`, `media/`, `temp/` et `logs/` sont créés automatiquement au premier lancement.
+
 ## 📜 Commandes principales
 
 | Commande | Catégorie | Description |
 |---|---|---|
 | `!menu` | tools | Liste toutes les commandes disponibles |
 | `!ping` | tools | Vérifie la latence du bot |
-| `!ask <question>` | ai | Pose une question à l'IA |
 | `!download <lien>` | downloader | Télécharge une vidéo YouTube/TikTok/Instagram/Facebook |
 | `!playmp3 <lien>` | downloader | Télécharge uniquement l'audio (MP3) |
 | `!sticker` | media | Convertit une image en sticker |
@@ -113,7 +123,32 @@ Le `Dockerfile` est en multi-étages (les outils de compilation ne finissent pas
 | `!broadcast <message>` | owner | Diffuse un message à tous les groupes |
 | `!restart` | owner | Redémarre le bot (nécessite pm2 ou équivalent) |
 
-La liste complète et à jour est toujours disponible via `!menu` dans le bot.
+La liste complète et à jour est toujours disponible via `!menu` dans le bot. Voir `docs/commands.md` pour les détails et alias.
+
+## 🧩 Plugins
+
+Dépose un fichier `.js` dans `src/plugins/` exportant `{ name, aliases?, description, execute(ctx, args) }`. Les plugins sont chargés au démarrage, visibles dans `!menu`, isolés des erreurs, et ne peuvent pas écraser une commande native. Voir `src/plugins/README.md`.
+
+## 🛠️ Développement
+
+```bash
+npm test          # tests Vitest
+npm run lint      # ESLint 9 (config/eslint.config.js)
+npm run migrate   # applique les migrations Drizzle
+npm run dev       # redémarrage automatique sur modification
+```
+
+## 📝 Changelog
+
+### 2.1.0
+
+- Retrait complet de l'IA générative (`!ask`, services Groq/OpenAI/Gemini, clés API associées)
+- Génération des migrations SQLite et application automatique au démarrage
+- Activation réelle du système de plugins (chargement + alias + priorité aux commandes natives)
+- Correction du code d'appairage demandé trop tôt, création des dossiers de données, nettoyage des états mémoire anti-spam/cooldown
+- Recherche web DuckDuckGo durcie (entités HTML, redirections `uddg`, timeout)
+- Ajout de la configuration ESLint 9 et de nouveaux tests
+- Documentation, nom et version harmonisés
 
 ## 📄 Licence
 

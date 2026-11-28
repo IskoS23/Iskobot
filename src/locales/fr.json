@@ -16,13 +16,6 @@
       "unavailable": "Service de recherche momentanément indisponible."
     }
   },
-  "ai": {
-    "ask": {
-      "usage": "Usage : !ask <ta question>",
-      "thinking": "🤔 Réflexion en cours...",
-      "no_provider": "Aucun provider IA configuré. Ajoute une clé API dans .env (GROQ_API_KEY, OPENAI_API_KEY ou GEMINI_API_KEY)."
-    }
-  },
   "downloader": {
     "download": {
       "usage": "Usage : !download <lien YouTube/TikTok/Instagram/Facebook>",

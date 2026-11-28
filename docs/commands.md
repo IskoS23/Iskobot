@@ -40,21 +40,6 @@ Recherche sur le web : !search <requête>
 > Utilise DuckDuckGo (pas de clé API requise). Voir docs/api.md pour basculer vers Google Custom Search.
 
 
-## IA conversationnelle
-
-### `!ask`
-Alias : `!ia`, `!ai`
-
-Pose une question à l'IA conversationnelle
-
-**Exemple :**
-```
-!ask explique-moi la photosynthèse
-```
-
-> Nécessite au moins une clé API IA dans `.env` (GROQ_API_KEY, OPENAI_API_KEY ou GEMINI_API_KEY).
-
-
 ## Téléchargement
 
 ### `!download`

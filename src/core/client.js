@@ -8,7 +8,7 @@
  */
 
 import { createSocket } from './socket.js';
-import { bindConnectionEvents, requestPairingCode } from './connection.js';
+import { bindConnectionEvents } from './connection.js';
 import { registerMessageHandler } from '../handlers/messageHandler.js';
 import { registerEventHandlers } from '../handlers/eventHandler.js';
 import { createScopedLogger } from '../config/logger.js';
@@ -26,10 +26,6 @@ class BotClient {
 
     sock.ev.on('creds.update', saveCreds);
     bindConnectionEvents(sock, () => this.start());
-
-    if (settings.authMethod === 'pairing') {
-      await requestPairingCode(sock);
-    }
 
     registerMessageHandler(sock);
     registerEventHandlers(sock);

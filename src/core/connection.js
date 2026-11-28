@@ -24,8 +24,21 @@ let reconnectAttempts = 0;
  * @param {() => Promise<void>} restart - fonction qui recrée un socket et rappelle bindConnection
  */
 export function bindConnectionEvents(sock, restart) {
+  let pairingRequested = false;
+
   sock.ev.on('connection.update', async (update) => {
     const { connection, lastDisconnect, qr } = update;
+
+    // Le code d'appairage doit être demandé une fois le socket en phase
+    // "connecting" : l'appeler juste après createSocket peut échouer.
+    if (connection === 'connecting' && settings.authMethod === 'pairing' && !pairingRequested) {
+      pairingRequested = true;
+      try {
+        await requestPairingCode(sock);
+      } catch (error) {
+        log.error({ error }, 'Impossible de demander le code d\'appairage');
+      }
+    }
 
     if (qr && settings.authMethod === 'qr') {
       log.info('Scanne ce QR code avec WhatsApp (Appareils liés > Lier un appareil)');

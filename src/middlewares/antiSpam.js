@@ -10,6 +10,22 @@ import { isOwner } from '../lib/permissions.js';
 /** @type {Map<string, number[]>} sender -> timestamps des derniers messages */
 const activity = new Map();
 
+const SWEEP_INTERVAL_MS = 60_000;
+let lastSweepAt = 0;
+
+/**
+ * Supprime les entrées des utilisateurs inactifs pour éviter que la Map
+ * ne grandisse indéfiniment dans un bot qui voit passer beaucoup de JID.
+ */
+function sweepInactive(now, windowMs) {
+  if (now - lastSweepAt < SWEEP_INTERVAL_MS) return;
+  lastSweepAt = now;
+  for (const [sender, timestamps] of activity) {
+    const last = timestamps[timestamps.length - 1];
+    if (last === undefined || now - last >= windowMs) activity.delete(sender);
+  }
+}
+
 /**
  * @param {object} ctx
  */
@@ -20,13 +36,17 @@ export function antiSpamMiddleware(ctx) {
   const now = Date.now();
   const windowMs = windowSeconds * 1000;
 
+  sweepInactive(now, windowMs);
+
   const timestamps = (activity.get(ctx.sender) ?? []).filter((t) => now - t < windowMs);
   timestamps.push(now);
   activity.set(ctx.sender, timestamps);
 
-  if (timestamps.length > maxMessages) {
-    return false; // silencieux : évite d'ajouter au flood en répondant à chaque message bloqué
-  }
+  // Silencieux : évite d'ajouter au flood en répondant à chaque message bloqué
+  return timestamps.length <= maxMessages;
+}
 
-  return true;
+/** Taille de l'état suivi — utile pour les tests et la supervision. */
+export function getAntiSpamTrackedCount() {
+  return activity.size;
 }

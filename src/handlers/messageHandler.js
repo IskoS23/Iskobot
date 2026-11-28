@@ -58,7 +58,7 @@ async function handleSingleMessage(sock, rawMessage) {
   if (!allowed) return;
 
   // Système XP : chaque message légitime rapporte un peu d'XP (pas de spam possible grâce à l'anti-spam en amont)
-  const { user, leveledUp } = addXp(ctx.sender, 5);
+  const { user, leveledUp } = addXp(ctx.sender, 5, ctx.raw.pushName);
 
   if (leveledUp) {
     const newBadges = checkAndAwardLevelBadges(ctx.sender, user.level);

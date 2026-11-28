@@ -7,8 +7,10 @@
 
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
+import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
 import { mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { env } from '../config/env.js';
 import { createScopedLogger } from '../config/logger.js';
 import * as schema from './schema.js';
@@ -22,4 +24,9 @@ sqlite.pragma('journal_mode = WAL'); // meilleures performances en écriture con
 
 export const db = drizzle(sqlite, { schema });
 
-log.info({ path: env.DATABASE_PATH }, 'Base de données SQLite connectée');
+// Les migrations sont appliquées à chaque démarrage : une installation neuve
+// doit pouvoir créer ses tables sans étape manuelle (idempotent via _journal).
+const migrationsFolder = resolve(dirname(fileURLToPath(import.meta.url)), 'migrations');
+migrate(db, { migrationsFolder });
+
+log.info({ path: env.DATABASE_PATH }, 'Base de données SQLite connectée et migrée');

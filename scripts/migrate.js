@@ -1,12 +1,11 @@
 /**
  * scripts/migrate.js
  * Applique les migrations Drizzle en attente sur la base SQLite.
+ * Les migrations étant aussi appliquées au démarrage par database/client.js,
+ * ce script reste utile pour vérifier/forcer l'étape en CI ou en déploiement.
  * Usage : npm run migrate
  */
 
-import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
-import { db } from '../src/database/client.js';
+import '../src/database/client.js';
 
-console.log('🔄 Application des migrations...');
-migrate(db, { migrationsFolder: './src/database/migrations' });
 console.log('✅ Migrations appliquées.');

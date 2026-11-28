@@ -26,17 +26,24 @@ export function getOrCreateUser(jid, name = null) {
  * Ajoute de l'XP et calcule le niveau (formule simple : niveau = racine de xp/100).
  * @param {string} jid
  * @param {number} amount
+ * @param {string} [name] - nom WhatsApp connu, enregistré s'il manquait
  * @returns {{ user: object, leveledUp: boolean }}
  */
-export function addXp(jid, amount) {
-  const user = getOrCreateUser(jid);
+export function addXp(jid, amount, name = null) {
+  const user = getOrCreateUser(jid, name);
+  const currentName = name && name !== user.name ? name : user.name;
+
+  if (currentName !== user.name) {
+    db.update(users).set({ name: currentName }).where(eq(users.jid, jid)).run();
+  }
+
   const newXp = user.xp + amount;
   const newLevel = Math.floor(Math.sqrt(newXp / 100)) + 1;
   const leveledUp = newLevel > user.level;
 
   db.update(users).set({ xp: newXp, level: newLevel }).where(eq(users.jid, jid)).run();
 
-  return { user: { ...user, xp: newXp, level: newLevel }, leveledUp };
+  return { user: { ...user, name: currentName, xp: newXp, level: newLevel }, leveledUp };
 }
 
 /**

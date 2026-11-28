@@ -16,13 +16,6 @@
       "unavailable": "Search service temporarily unavailable."
     }
   },
-  "ai": {
-    "ask": {
-      "usage": "Usage: !ask <your question>",
-      "thinking": "🤔 Thinking...",
-      "no_provider": "No AI provider configured. Add an API key in .env (GROQ_API_KEY, OPENAI_API_KEY or GEMINI_API_KEY)."
-    }
-  },
   "downloader": {
     "download": {
       "usage": "Usage: !download <YouTube/TikTok/Instagram/Facebook link>",
