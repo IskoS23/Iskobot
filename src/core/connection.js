@@ -81,5 +81,13 @@ export async function requestPairingCode(sock) {
   // sur OWNER_NUMBER si BOT_NUMBER n'est pas renseigné.
   const phoneNumber = settings.botNumber || settings.ownerNumber;
   const code = await sock.requestPairingCode(phoneNumber);
-  log.info(`Code d'appairage : ${code} — entre ce code dans WhatsApp > Appareils liés > Lier avec un numéro`);
+
+  // Le code est affiché directement dans le terminal : c'est lui que
+  // l'utilisateur doit recevoir et saisir sur son téléphone. On ne le
+  // remet pas dans les logs (il n'est utile que pendant l'appairage).
+  process.stdout.write(
+    `\n🔑 Code d'appairage : ${code}\n` +
+    '   WhatsApp → ⋮ → Appareils liés → Lier avec un numéro → saisis ce code.\n\n',
+  );
+  log.info('Code d\'appairage affiché dans le terminal — en attente de la saisie sur le téléphone');
 }

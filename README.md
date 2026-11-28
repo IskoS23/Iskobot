@@ -81,12 +81,21 @@ Le `Dockerfile` est en multi-étages (les outils de compilation ne finissent pas
 
 ## 🔗 Connexion de ton numéro
 
-### Saisie au lancement (`npm start`)
+### Choix du mode et saisie au lancement (`npm start`)
 
-`npm start` demande directement ton numéro WhatsApp avant de démarrer le bot. Le numéro saisi est conservé **uniquement en mémoire** dans le processus : il n'est ni écrit dans `.env`, ni ajouté aux logs, ni envoyé à un service externe. Il sert seulement aux droits owner et, en mode `pairing`, à la demande de code auprès de WhatsApp.
+`npm start` demande d'abord comment tu veux connecter WhatsApp :
 
-- Mode QR (`AUTH_METHOD=qr`) : un seul numéro est demandé, le tien (owner).
-- Mode pairing : le numéro dédié au bot est aussi demandé.
+```text
+Choisis ta connexion :
+  1) QR code
+  2) Code d'appairage
+Ton choix [1/2] (1) :
+```
+
+Ensuite, il demande ton numéro personnel (owner). En mode code, il demande aussi le numéro dédié au bot. Tout reste **uniquement en mémoire** : rien n'est écrit dans `.env`, ajouté aux logs ou envoyé à un service externe. Le code d'appairage est affiché directement dans le terminal (`🔑 Code d'appairage : ABCD1234`) : c'est ce code que tu reçois et saisis sur ton téléphone.
+
+- `1` / `qr` : QR code (par défaut).
+- `2` / `code` / `pairing` : code d'appairage.
 - Si une valeur existe déjà, elle est proposée masquée : appuie sur Entrée pour la garder.
 
 En environnement non interactif (Docker, pm2, CI), la saisie est automatiquement ignorée et les valeurs de `.env` sont utilisées. Tu peux aussi la désactiver explicitement avec `ISKO_NO_PROMPT=1 npm start` ou `npm run start:no-prompt`.
@@ -102,16 +111,16 @@ Deux numéros sont à distinguer :
 
 ### Méthode QR (par défaut, la plus simple)
 
-1. Lance `npm start` et saisis ton numéro personnel quand il est demandé (`AUTH_METHOD=qr` par défaut).
+1. Lance `npm start`, choisis `1` et saisis ton numéro personnel.
 2. Un QR code s'affiche dans le terminal.
 3. Sur ton téléphone : **WhatsApp → ⋮ → Appareils liés → Lier un appareil → Scanner le code**.
 
 ### Méthode code d'appairage (pratique sur Termux / sans scanner)
 
-1. Configure `AUTH_METHOD=pairing` dans `.env`, puis lance `npm start`.
-2. Saisis ton numéro personnel, puis le numéro dédié au bot quand ils sont demandés (ou laisse `.env` les fournir en mode non interactif).
-3. Un code de 8 caractères s'affiche.
-4. Sur ton téléphone : **WhatsApp → ⋮ → Appareils liés → Lier avec un numéro → saisis le code**.
+1. Lance `npm start` et choisis `2`. En mode non interactif, garde `AUTH_METHOD=pairing` dans `.env` à la place.
+2. Saisis ton numéro personnel, puis le numéro dédié au bot.
+3. Le terminal affiche `🔑 Code d'appairage : ABCD1234`.
+4. Sur ton téléphone : **WhatsApp → ⋮ → Appareils liés → Lier avec un numéro → saisis ce code**.
 
 La session est enregistrée dans `sessions/` : aux prochains démarrages, plus besoin de scanner. Pour changer de numéro, supprime `sessions/` puis reconnecte-toi.
 

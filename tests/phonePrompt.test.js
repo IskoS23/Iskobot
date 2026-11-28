@@ -1,7 +1,8 @@
 /**
  * tests/phonePrompt.test.js
- * Vérifie la saisie des numéros au démarrage : normalisation,
- * validation, non-persistance et modes interactif / non interactif.
+ * Vérifie le choix du mode de connexion et la saisie des numéros au
+ * démarrage : normalisation, validation, non-persistance et mode
+ * interactif / non interactif.
  */
 
 import { describe, expect, it, vi } from 'vitest';
@@ -19,6 +20,7 @@ vi.mock('node:readline/promises', () => ({
 const {
   isValidPhone,
   maskPhone,
+  parseAuthMethod,
   promptNumbers,
   sanitizePhone,
   shouldPrompt,
@@ -41,6 +43,14 @@ describe('phonePrompt', () => {
     expect(isValidPhone('22600abc11')).toBe(false);
   });
 
+  it('reconnaît les alias des modes de connexion', () => {
+    expect(parseAuthMethod('1')).toBe('qr');
+    expect(parseAuthMethod(' QR ')).toBe('qr');
+    expect(parseAuthMethod('2')).toBe('pairing');
+    expect(parseAuthMethod('code')).toBe('pairing');
+    expect(parseAuthMethod('inconnu')).toBeNull();
+  });
+
   it('masque un numéro déjà configuré', () => {
     expect(maskPhone('22600112233')).toBe('22•••••••33');
     expect(maskPhone('')).toBe('');
@@ -56,7 +66,7 @@ describe('phonePrompt', () => {
   });
 
   it('demande le numéro owner et corrige une saisie invalide', async () => {
-    setAnswers('123', '22600112233');
+    setAnswers('1', '123', '22600112233');
     const env = { AUTH_METHOD: 'qr' };
 
     const prompted = await promptNumbers({
@@ -66,26 +76,39 @@ describe('phonePrompt', () => {
     });
 
     expect(prompted).toBe(true);
+    expect(env.AUTH_METHOD).toBe('qr');
     expect(env.OWNER_NUMBER).toBe('22600112233');
     expect(env.BOT_NUMBER).toBeUndefined();
   });
 
   it('conserve la valeur existante si la saisie est vide', async () => {
-    setAnswers('');
-    const env = { OWNER_NUMBER: '22600000000' };
+    setAnswers('', '');
+    const env = { AUTH_METHOD: 'qr', OWNER_NUMBER: '22600000000' };
 
     await promptNumbers({ input: { isTTY: true }, output: fakeOutput(), env });
 
+    expect(env.AUTH_METHOD).toBe('qr');
     expect(env.OWNER_NUMBER).toBe('22600000000');
   });
 
-  it('demande aussi le numéro du bot en mode pairing', async () => {
-    setAnswers('22611111111', '22622222222');
-    const env = { AUTH_METHOD: 'pairing' };
+  it('permet de passer du QR au code et demande le numéro du bot', async () => {
+    setAnswers('2', '22611111111', '22622222222');
+    const env = { AUTH_METHOD: 'qr' };
 
     await promptNumbers({ input: { isTTY: true }, output: fakeOutput(), env });
 
+    expect(env.AUTH_METHOD).toBe('pairing');
     expect(env.OWNER_NUMBER).toBe('22611111111');
+    expect(env.BOT_NUMBER).toBe('22622222222');
+  });
+
+  it('insiste sur un choix de connexion invalide', async () => {
+    setAnswers('inconnu', 'code', '22611111111', '22622222222');
+    const env = {};
+
+    await promptNumbers({ input: { isTTY: true }, output: fakeOutput(), env });
+
+    expect(env.AUTH_METHOD).toBe('pairing');
     expect(env.BOT_NUMBER).toBe('22622222222');
   });
 
